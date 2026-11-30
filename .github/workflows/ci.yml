@@ -1,0 +1,34 @@
+name: CI
+
+# Runs Orchard's test suite on every pull request and on main, so "tests pass
+# before merge" is enforced by GitHub rather than reported by an agent
+# (AGENTS.md > Mapping; owner decision 2026-11-29). The "Tests (Ubuntu)" check
+# is required by the "Protect main" ruleset.
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  tests:
+    name: Tests (Ubuntu)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Python version (README requires 3.10+; standard library only)
+        run: python3 --version
+      - name: Unit and regression tests
+        run: python3 -m unittest discover -s tests -v
