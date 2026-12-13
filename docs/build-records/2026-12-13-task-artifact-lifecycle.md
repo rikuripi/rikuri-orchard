@@ -27,4 +27,4 @@
 - Removing old files and worktrees: outside this instruction-change task.
 
 ## Evidence log
-- Local checks and PR receipts to be recorded here.
+- PR #4 first head `4433202`: exact-head Tests (Ubuntu) passed and independent review round 1 NOT YET PROVEN until Rikuri-PI PR #79 is merged; no Important defect. Do not merge Orchard first.
